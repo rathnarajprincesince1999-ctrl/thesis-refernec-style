@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl"
+       version="1.0"
+       class="in-text"
+       default-locale="en-US">
+
+  <info>
+    <title>Custom Harvard Numbered (Italic et al.)</title>
+    <id>http://www.zotero.org/styles/custom-harvard-numbered-italic-et-al</id>
+    <category citation-format="author-date"/>
+    <updated>2026-01-12</updated>
+  </info>
+
+  <!-- AUTHOR -->
+  <macro name="author">
+    <names variable="author"
+           delimiter=", "
+           and="symbol"
+           et-al-min="2"
+           et-al-use-first="1">
+      <name name-as-sort-order="all"
+            initialize-with="."/>
+      <et-al font-style="italic"/>
+    </names>
+  </macro>
+
+  <!-- YEAR -->
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <!-- TITLE -->
+  <macro name="title">
+    <choose>
+      <if type="article-journal">
+        <text variable="title" quotes="true"/>
+      </if>
+      <else>
+        <text variable="title" font-style="italic"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- JOURNAL DETAILS -->
+  <macro name="container">
+    <group delimiter=", ">
+      <text variable="container-title"/>
+      <group>
+        <text value="Vol. "/>
+        <text variable="volume"/>
+      </group>
+      <group>
+        <text value="no. "/>
+        <text variable="issue"/>
+      </group>
+      <group>
+        <text value="pp. "/>
+        <text variable="page"/>
+      </group>
+    </group>
+  </macro>
+
+  <!-- PUBLISHER -->
+  <macro name="publisher">
+    <group delimiter=", ">
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+    </group>
+  </macro>
+
+  <!-- IN-TEXT CITATION -->
+  <citation>
+    <layout delimiter=", ">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <!-- BIBLIOGRAPHY -->
+  <bibliography hanging-indent="true">
+    <layout suffix=".">
+      <text variable="citation-number" suffix=". "/>
+      <group delimiter=", ">
+        <text macro="author"/>
+        <text macro="year"/>
+        <text macro="title"/>
+        <choose>
+          <if type="article-journal">
+            <text macro="container"/>
+          </if>
+          <else>
+            <text macro="publisher"/>
+          </else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+
+</style>
